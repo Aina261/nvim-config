@@ -15,8 +15,8 @@ lua/config/
   keymaps.lua              Global keymaps
   lsp_keymaps.lua          Keymaps set when a language server attaches to a buffer
   lazy.lua                 lazy.nvim bootstrap
-lua/office_viewer.lua     Local .xlsx/.xlsm/.docx viewer (loaded by lua/plugins/office_viewer.lua)
-lua/media_viewer.lua      Local image and video viewer (loaded by lua/plugins/media_viewer.lua)
+lua/office_viewer.lua     Local .xlsx/.xlsm/.docx viewer (loaded by init.lua)
+lua/media_viewer.lua      Local image and video viewer (loaded by init.lua)
 lua/plugins/
   ui.lua                   Theme, file explorer, status line, which-key
   editor.lua               Telescope, Treesitter, comments, autopairs, git signs, PDF viewer, SQLite viewer, Markdown renderer
@@ -28,8 +28,6 @@ lua/plugins/
   diagnostics.lua          trouble.nvim, aerial.nvim, todo-comments.nvim
   git.lua                  diffview.nvim
   polish.lua               ufo, indent guides, noice, dropbar, refactoring
-  office_viewer.lua        Registers the local Office viewer
-  media_viewer.lua         Registers the local image and video viewer
 ```
 
 Every file in `lua/plugins/` is imported automatically by lazy.nvim.
