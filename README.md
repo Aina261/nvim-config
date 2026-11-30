@@ -16,6 +16,7 @@ lua/config/
   lsp_keymaps.lua          Keymaps set when a language server attaches to a buffer
   lazy.lua                 lazy.nvim bootstrap
 lua/office_viewer.lua     Local .xlsx/.xlsm/.docx viewer (loaded by lua/plugins/office_viewer.lua)
+lua/media_viewer.lua      Local image and video viewer (loaded by lua/plugins/media_viewer.lua)
 lua/plugins/
   ui.lua                   Theme, file explorer, status line, which-key
   editor.lua               Telescope, Treesitter, comments, autopairs, git signs, PDF viewer, SQLite viewer, Markdown renderer
@@ -28,6 +29,7 @@ lua/plugins/
   git.lua                  diffview.nvim
   polish.lua               ufo, indent guides, noice, dropbar, refactoring
   office_viewer.lua        Registers the local Office viewer
+  media_viewer.lua         Registers the local image and video viewer
 ```
 
 Every file in `lua/plugins/` is imported automatically by lazy.nvim.
@@ -50,6 +52,7 @@ Every file in `lua/plugins/` is imported automatically by lazy.nvim.
 | pdf-view.nvim                                     | View PDF files inside Neovim (iTerm2 inline images)                                                    |
 | sqlite-viewer.nvim                                | Browse SQLite database files as tables (needs `sqlite3`)                                               |
 | office-viewer (local, `lua/office_viewer.lua`)    | View `.xlsx`, `.xlsm` and `.docx` files as read-only Markdown (needs `unzip`)                          |
+| media-viewer (local, `lua/media_viewer.lua`)      | View images (inline, GIFs animate) and video poster frames in iTerm2                                   |
 | render-markdown.nvim                              | Render Markdown in the buffer, toggled with `<leader>mp` in `.md` files                                |
 | blink.cmp + friendly-snippets                     | Completion (LSP, paths, snippets, buffer)                                                              |
 | mason.nvim + mason-lspconfig.nvim                 | Install and enable language servers                                                                    |
@@ -413,6 +416,16 @@ Opening a `.pdf` (`:e file.pdf`, `nvim file.pdf`, nvim-tree) shows it as a page 
 | `gO`                      | Document outline                     |
 | `i`                       | Toggle dark mode                     |
 | `q`                       | Close the viewer                     |
+
+### Image and video viewer (`lua/media_viewer.lua`)
+
+Opening an image (`.png`, `.jpg`, `.gif`, `.webp`, `.heic`, ...) shows it scaled to the window as an iTerm2 inline image; animated GIFs play. Images over 5 MB are downscaled with `sips` first. `.svg` still opens as text.
+
+A video (`.mp4`, `.mov`, `.mkv`, `.webm`, ...) cannot play in the terminal, so a poster frame is shown (`ffmpeg` if installed, otherwise macOS Quick Look, which does not handle `.mkv`/`.webm`: `brew install ffmpeg`).
+
+| Key           | Action                                           |
+| ------------- | ------------------------------------------------ |
+| `<CR>` / `o`  | Open the file with the default macOS app (`open`) |
 
 ### Office viewer (`.xlsx`, `.xlsm`, `.docx`)
 
