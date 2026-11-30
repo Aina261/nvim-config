@@ -37,7 +37,7 @@ local function hide()
     timer:close()
     timer = nil
   end
-  vim.cmd('redraw!') -- repaint every cell, wiping the image
+  vim.cmd('mode') -- clear + repaint every cell (redraw! sends nothing to the TUI), wiping the image
 end
 
 local function show()
