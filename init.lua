@@ -12,5 +12,6 @@ require('config.lazy')
 -- Local viewers (not lazy.nvim specs: specs sharing the config dir get merged).
 require('office_viewer').setup()
 require('media_viewer').setup()
+require('save_gif').setup()
 
 print('✓ Neovim IDE configuration loaded!')
