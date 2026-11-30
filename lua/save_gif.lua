@@ -3,7 +3,7 @@
 -- image (OSC 1337), like media_viewer; does nothing in other terminals.
 local M = {}
 
-local SHOW_MS = 4000
+local SHOW_MS = 6000
 local COLS, ROWS = 14, 7 -- terminal cells (cells are ~2x taller than wide)
 
 local ESC = '\27'
