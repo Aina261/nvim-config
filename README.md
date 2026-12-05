@@ -450,7 +450,8 @@ Absolute line numbers, mouse enabled, smart-case search without highlight,
 4-space indentation (spaces), no line wrapping, `scrolloff = 10`, system clipboard shared with
 Neovim (`unnamedplus`), splits opening to the right and below, all folds open by default (nvim-ufo),
 format on save and linting enabled (toggle formatting with `<leader>uf`).
-nvim-tree is always open: it opens at startup (also with `nvim <dir>`) and reopens if closed.
+nvim-tree opens at startup when Neovim starts without a file (`nvim`, `nvim <dir>`) and reopens if closed;
+starting on a file (`nvim <file>`) leaves it closed (`<leader>e` opens it).
 
 ## Maintenance
 

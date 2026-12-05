@@ -85,10 +85,14 @@ return {
       })
 
       -- Open the explorer at startup. `nvim <dir>`: use the directory as cwd
-      -- and leave an empty buffer next to the tree.
+      -- and leave an empty buffer next to the tree. `nvim <file>`: keep the
+      -- tree closed so the file gets the whole window (<leader>e opens it).
       local function open_at_startup()
         local arg = vim.fn.argv(0)
-        if arg ~= '' and vim.fn.isdirectory(arg) == 1 then
+        if arg ~= '' and vim.fn.isdirectory(arg) == 0 then
+          return
+        end
+        if arg ~= '' then
           vim.cmd.cd(vim.fn.fnameescape(arg))
           vim.cmd('enew')
           vim.cmd('silent! bwipeout #')
